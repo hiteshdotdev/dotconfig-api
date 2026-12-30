@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d"><title id="t">Request flow</title><desc id="d">A client resolves the domain through Route 53, then calls an Application Load Balancer, which forwards to the Flask app on EC2 port 8080. Three routes query RDS MySQL on port 3306; the UI and health routes do not.</desc>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#58a6ff"/></marker></defs><rect width="960" height="420" fill="#0d1117"/>
+<rect x="200" y="16" width="744" height="350" rx="6" fill="#151b23" stroke="#4d5561"/>
+<text x="216" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#9198a1" text-anchor="start">AWS VPC</text>
+<rect x="216" y="58" width="504" height="292" rx="6" fill="#212830" stroke="#4d5561"/>
+<text x="232" y="84" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#9198a1" text-anchor="start">Public subnets</text>
+<rect x="736" y="58" width="192" height="292" rx="6" fill="#212830" stroke="#4d5561"/>
+<text x="752" y="84" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#9198a1" text-anchor="start">Private subnets</text>
+<rect x="16" y="58" width="130" height="64" rx="6" fill="#0d1117" stroke="#4d5561"/>
+<text x="81.0" y="85.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Route 53</text>
+<text x="81.0" y="105.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">DNS alias</text>
+<rect x="16" y="190" width="130" height="70" rx="6" fill="#0d1117" stroke="#4d5561"/>
+<text x="81.0" y="220.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Client</text>
+<text x="81.0" y="240.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">browser or curl</text>
+<rect x="236" y="150" width="130" height="140" rx="6" fill="#0d1117" stroke="#4d5561"/>
+<text x="301.0" y="205.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Load balancer</text>
+<text x="301.0" y="225.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">HTTP 80</text>
+<text x="301.0" y="245.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">HTTPS 443</text>
+<rect x="444" y="104" width="260" height="230" rx="6" fill="#0d1117" stroke="#4d5561"/>
+<text x="460" y="130" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="start">EC2: Flask app, port 8080</text>
+<rect x="460" y="146" width="228" height="70" rx="6" fill="#151b23" stroke="#4d5561"/>
+<text x="474" y="174" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#f0f6fc" text-anchor="start">GET  /</text>
+<text x="474" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#f0f6fc" text-anchor="start">GET  /health</text>
+<text x="676" y="174" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="end">no database</text>
+<rect x="460" y="230" width="228" height="90" rx="6" fill="#10233d" stroke="#58a6ff"/>
+<text x="474" y="255" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#f0f6fc" text-anchor="start">GET  /create_table</text>
+<text x="474" y="279" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#f0f6fc" text-anchor="start">POST /insert_record</text>
+<text x="474" y="303" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#f0f6fc" text-anchor="start">GET  /data</text>
+<rect x="756" y="230" width="152" height="90" rx="6" fill="#0d1117" stroke="#4d5561"/>
+<text x="832.0" y="270.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">RDS MySQL</text>
+<text x="832.0" y="290.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">port 3306</text>
+<polyline points="81,190 81,124" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="146,225 234,225" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="366,194 458,194" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="405" y="186" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">health</text>
+<polyline points="366,256 442,256" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="247" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">requests</text>
+<polyline points="688,275 754,275" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+<text x="16" y="398" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Solid: request path. Dashed: DNS lookup and load balancer health check. Locally, the client calls Flask directly.</text>
+</svg>
